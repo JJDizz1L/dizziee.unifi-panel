@@ -1140,8 +1140,11 @@ Panel {
     }
   }
 
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  // Omarchy 4.5/4.6+: vertical bars (left/right). BarIconButton is
+  // orientation-aware via bar.vertical/barSize; guard on root.bar so the
+  // look harness (null bar) still renders.
+  implicitWidth: root.bar && root.bar.vertical ? (root.bar.barSize || button.implicitWidth) : button.implicitWidth
+  implicitHeight: root.bar && root.bar.vertical ? button.implicitHeight : ((root.bar && root.bar.barSize) || button.implicitHeight)
 
   BarIconButton {
     id: button
